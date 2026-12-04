@@ -1,0 +1,35 @@
+{
+	"manifest_version": 3,
+	"name": "Utils Scale",
+	"version": "1.0",
+	"description": "Agrega la funcionalidad a Scale para reimprimir documentos de contenedores cerrados.",
+	"permissions": ["scripting", "activeTab", "storage"],
+	"icons": {
+		"16": "images/list16.png",
+		"32": "images/list32.png",
+		"48": "images/list48.png",
+		"128": "images/list128.png"
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://wms.fantasiasmiguel.com.mx/RF/CloseContainer.aspx*"],
+			"js": ["close-container/loader.js"]
+		}
+	],
+	"web_accessible_resources": [
+		{
+			"resources": ["close-container/content.js"],
+			"matches": ["https://wms.fantasiasmiguel.com.mx/*"]
+		}
+	],
+	"action": {
+		"default_popup": "popup.html",
+		"default_icon": {
+			"16": "images/list16.png",
+			"32": "images/list32.png",
+			"48": "images/list48.png",
+			"128": "images/list128.png"
+		}
+	}
+}
+  
