@@ -1,5 +1,6 @@
 let _uriPrintDefaultDocs;
 let _currentInternalContainerNumber;
+let _currentStatusContainer;
 
 /** Métodos ILS SCALE */
 function handleGetContainer(httpResponse) {
@@ -15,6 +16,7 @@ function handleGetContainer(httpResponse) {
 		_wgtObj.select();
 		_containerExists = true;
     _currentInternalContainerNumber = httpResponse.responseObject.internalContainerNumber; // new line added to store the current internal container number
+    _currentStatusContainer = httpResponse.responseObject.status; // new line added to store the current container status
 	} else {
 		alert(httpResponse.responseObject.Message);
 		resetFields();
@@ -27,6 +29,7 @@ function resetFields() {
 	_wgtObj.value = '';
   _currentInternalContainerNumber = ''; // new line added to reset the current internal container number
   _uriPrintDefaultDocs = ''; // new line added to reset the URI for printing default documents
+	_currentStatusContainer = ''; // new line added to reset the current container status
 	_containerExists = false;
 	_suppressZeroWeightValidation = false;
 	_suppressWeightToleranceValidation = false;
@@ -52,7 +55,13 @@ buttonsE.style.width = 'max-content';
 buttonsE.appendChild(buttonReprint);
 
 buttonReprint.addEventListener('click', function () {
-  if (_currentInternalContainerNumber) {
+	if (_currentStatusContainer < 401) {
+		alert('Container is not closed. Cannot reprint documents.');
+		return;
+
+	}
+	
+	if (_currentInternalContainerNumber) {
     handleReprint();
   } else {
     alert('No container selected to reprint documents.');
