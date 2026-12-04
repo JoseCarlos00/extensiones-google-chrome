@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utils SCALE</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #171c26;
+            --surface: #202b3b;
+            --surface-secondary: #222b39;
+            --border: #354154;
+            --text: #e4eaf2;
+            --muted: #aab8ca;
+            --accent: #9dbce5;
+            --success: #79c99a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 340px;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #344967;
+            font-size: 23px;
+        }
+
+        .header h1 {
+            margin: 0 0 4px;
+            font-size: 17px;
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        main {
+            padding: 16px;
+        }
+
+        .section-title {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .feature {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-icon {
+            font-size: 19px;
+        }
+
+        .feature h2 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status {
+            margin-left: auto;
+            padding: 4px 7px;
+            border-radius: 5px;
+            background: #203c30;
+            color: var(--success);
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .feature-description {
+            margin: 12px 0;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .feature-location {
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .information {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            background: var(--surface-secondary);
+        }
+
+        .information strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .information p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">⚙</div>
+
+        <div>
+            <h1>Utils SCALE</h1>
+            <p>Herramientas para Manhattan SCALE RF</p>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title">FUNCIONALIDADES</h2>
+
+        <section class="feature">
+            <div class="feature-header">
+                <span class="feature-icon">🖨</span>
+                <h2>Reimpresión de documentos</h2>
+                <span class="status">Disponible</span>
+            </div>
+
+            <p class="feature-description">
+                Permite reimprimir los documentos asociados
+                a contenedores previamente cerrados.
+            </p>
+
+            <div class="feature-location">
+                Pantalla: Close Container
+            </div>
+        </section>
+
+        <section class="information">
+            <strong>ⓘ Información</strong>
+            <p>
+                Las herramientas se integran directamente
+                en las pantallas correspondientes de SCALE RF.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <span>Utils SCALE</span>
+        <span>v1.0.0</span>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+let _uriPrintDefaultDocs;
+let _currentInternalContainerNumber;
+
+/** Métodos ILS SCALE */
+function handleGetContainer(httpResponse) {
+	_containerExists = false;
+	if (httpResponse.statusCode == 200) {
+		_wgtObj.value = manh.ils.utilities.valueFormatter.formatNumber(
+			httpResponse.responseObject.weight,
+			manh.ils.clientSession.weightDecimalPosition,
+		);
+		_approximateWeightObj.value = _wgtObj.value;
+		_originalWeightObj.value = httpResponse.responseObject.weight;
+    _wgtObj.focus();
+		_wgtObj.select();
+		_containerExists = true;
+    _currentInternalContainerNumber = httpResponse.responseObject.internalContainerNumber; // new line added to store the current internal container number
+	} else {
+		alert(httpResponse.responseObject.Message);
+		resetFields();
+	}
+}
+
+function resetFields() {
+	_lstRetrContId = '';
+	_contIdObj.value = '';
+	_wgtObj.value = '';
+  _currentInternalContainerNumber = ''; // new line added to reset the current internal container number
+  _uriPrintDefaultDocs = ''; // new line added to reset the URI for printing default documents
+	_containerExists = false;
+	_suppressZeroWeightValidation = false;
+	_suppressWeightToleranceValidation = false;
+	_suppressRemanifestFedExContainerValidation = false;
+	_suppressVasConfirmationValidation = false;
+	setTimeout(function () {
+		_contIdObj.focus();
+	}, 10);
+	setReturnVal(false);
+}
+
+/** END */
+
+
+const buttonReprint = document.createElement('input');
+buttonReprint.id = 'buttonReprint';
+buttonReprint.type = 'button';
+buttonReprint.value = 'Reprint';
+buttonReprint.className = 'button';
+
+const buttonsE = document.querySelector('#wrapper > div.buttons');
+buttonsE.style.width = 'max-content';
+buttonsE.appendChild(buttonReprint);
+
+buttonReprint.addEventListener('click', function () {
+  if (_currentInternalContainerNumber) {
+    handleReprint();
+  } else {
+    alert('No container selected to reprint documents.');
+  }
+});
+
+function handleReprint() {
+  var offset = new Date().getTimezoneOffset() * -60000;
+  var dateTime = new Date().getTime();
+  var pro = dateTime - offset;
+
+	_uriPrintDefaultDocs = `/general/scaleapi/PrintApi?internalNum=${_currentInternalContainerNumber}&printProcess=80&_=${pro}`;
+
+	_httpRequest.performGet(_uriPrintDefaultDocs, function (httpResponse) {
+		if (httpResponse.statusCode == 200) {
+			showMessage(httpResponse);
+		} else {
+			alert(httpResponse.responseObject.Message);
+		}
+	});
+}
+
+function showMessage(httpResponse) {
+	manh.ils.utilities.statusBox.show(httpResponse.responseObject.Message);
+}
