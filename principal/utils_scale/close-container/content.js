@@ -12,11 +12,11 @@ function handleGetContainer(httpResponse) {
 		);
 		_approximateWeightObj.value = _wgtObj.value;
 		_originalWeightObj.value = httpResponse.responseObject.weight;
-    _wgtObj.focus();
+		_wgtObj.focus();
 		_wgtObj.select();
 		_containerExists = true;
-    _currentInternalContainerNumber = httpResponse.responseObject.internalContainerNumber; // new line added to store the current internal container number
-    _currentStatusContainer = httpResponse.responseObject.status; // new line added to store the current container status
+		_currentInternalContainerNumber = httpResponse.responseObject.internalContainerNumber; // new line added to store the current internal container number
+		_currentStatusContainer = httpResponse.responseObject.status; // new line added to store the current container status
 	} else {
 		alert(httpResponse.responseObject.Message);
 		resetFields();
@@ -27,8 +27,8 @@ function resetFields() {
 	_lstRetrContId = '';
 	_contIdObj.value = '';
 	_wgtObj.value = '';
-  _currentInternalContainerNumber = ''; // new line added to reset the current internal container number
-  _uriPrintDefaultDocs = ''; // new line added to reset the URI for printing default documents
+	_currentInternalContainerNumber = ''; // new line added to reset the current internal container number
+	_uriPrintDefaultDocs = ''; // new line added to reset the URI for printing default documents
 	_currentStatusContainer = ''; // new line added to reset the current container status
 	_containerExists = false;
 	_suppressZeroWeightValidation = false;
@@ -43,7 +43,6 @@ function resetFields() {
 
 /** END */
 
-
 const buttonReprint = document.createElement('input');
 buttonReprint.id = 'buttonReprint';
 buttonReprint.type = 'button';
@@ -55,23 +54,22 @@ buttonsE.style.width = 'max-content';
 buttonsE.appendChild(buttonReprint);
 
 buttonReprint.addEventListener('click', function () {
-	if (_currentStatusContainer < 401) {
+	if (_currentStatusContainer <= 401) {
 		alert('Container is not closed. Cannot reprint documents.');
 		return;
-
 	}
-	
+
 	if (_currentInternalContainerNumber) {
-    handleReprint();
-  } else {
-    alert('No container selected to reprint documents.');
-  }
+		handleReprint();
+	} else {
+		alert('No container selected to reprint documents.');
+	}
 });
 
 function handleReprint() {
-  var offset = new Date().getTimezoneOffset() * -60000;
-  var dateTime = new Date().getTime();
-  var pro = dateTime - offset;
+	var offset = new Date().getTimezoneOffset() * -60000;
+	var dateTime = new Date().getTime();
+	var pro = dateTime - offset;
 
 	_uriPrintDefaultDocs = `/general/scaleapi/PrintApi?internalNum=${_currentInternalContainerNumber}&printProcess=80&_=${pro}`;
 
@@ -84,6 +82,30 @@ function handleReprint() {
 	});
 }
 
+// function showMessage(httpResponse) {
+// 	manh.ils.utilities.statusBox.show(httpResponse.responseObject.Message);
+// }
+
 function showMessage(httpResponse) {
-	manh.ils.utilities.statusBox.show(httpResponse.responseObject.Message);
+	var message = httpResponse && httpResponse.responseObject && httpResponse.responseObject.Message;
+	if (typeof message !== 'string' || !message.trim()) {
+		console.error('Utils SCALE: Reprint response did not include a message.');
+		alert('Reprint completed, but the server did not return a message.');
+		return;
+	}
+
+	var statusBox = window.manh && window.manh.ils && window.manh.ils.utilities && window.manh.ils.utilities.statusBox;
+	if (statusBox && typeof statusBox.show === 'function') {
+		try {
+			console.log('Utils SCALE: Displaying the reprint message in the status box.');
+			statusBox.show(message);
+			return;
+		} catch (error) {
+			console.error('Utils SCALE: Could not display the reprint message in the status box.', error);
+		}
+	} else {
+		console.error('Utils SCALE: Status box is unavailable; using an alert for the reprint message.');
+	}
+
+	alert(message);
 }
