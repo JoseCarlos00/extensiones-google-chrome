@@ -73,18 +73,25 @@ function handleReprint() {
 
 	_uriPrintDefaultDocs = `/general/scaleapi/PrintApi?internalNum=${_currentInternalContainerNumber}&printProcess=80&_=${pro}`;
 
-	_httpRequest.performGet(_uriPrintDefaultDocs, function (httpResponse) {
-		if (httpResponse.statusCode == 200) {
-			showMessage(httpResponse);
-		} else {
-			alert(httpResponse.responseObject.Message);
-		}
-	});
-}
+	console.log('Utils SCALE: Starting PrintApi GET.');
+	try {
+		_httpRequest.performGet(_uriPrintDefaultDocs, function (httpResponse) {
+			var statusCode = httpResponse && httpResponse.statusCode;
+			console.log('Utils SCALE: PrintApi callback invoked. statusCode=' + statusCode);
 
-// function showMessage(httpResponse) {
-// 	manh.ils.utilities.statusBox.show(httpResponse.responseObject.Message);
-// }
+			if (statusCode == 200) {
+				showMessage(httpResponse);
+			} else {
+				var message = httpResponse && httpResponse.responseObject && httpResponse.responseObject.Message;
+				console.error('Utils SCALE: PrintApi returned a non-200 response.');
+				alert(message || 'The reprint request failed. Check the server response.');
+			}
+		});
+	} catch (error) {
+		console.error('Utils SCALE: PrintApi performGet threw an error.', error);
+		alert('Could not start the reprint request. Check the application logs.');
+	}
+}
 
 function showMessage(httpResponse) {
 	var message = httpResponse && httpResponse.responseObject && httpResponse.responseObject.Message;
@@ -98,7 +105,7 @@ function showMessage(httpResponse) {
 	if (statusBox && typeof statusBox.show === 'function') {
 		try {
 			console.log('Utils SCALE: Displaying the reprint message in the status box.');
-			statusBox.show(message);
+			personalizeStatusBox(message);
 			return;
 		} catch (error) {
 			console.error('Utils SCALE: Could not display the reprint message in the status box.', error);
@@ -108,4 +115,16 @@ function showMessage(httpResponse) {
 	}
 
 	alert(message);
+}
+
+function personalizeStatusBox(message) {
+	var sb = document.createElement('div');
+	sb.setAttribute('id', 'statusBox');
+	sb.style.position = 'absolute';
+	sb.style.bottom = '-20px';
+	sb.innerHTML = message;
+
+	$('#wrapper').append(sb);
+	manh.ils.form.registerEvent('document', 'keydown', manh.ils.utilities.statusBox.hide);
+	manh.ils.form.registerEvent('document', 'mousedown', manh.ils.utilities.statusBox.hide);
 }
