@@ -80,6 +80,10 @@
             border-radius: 10px;
         }
 
+        .feature + .feature {
+            margin-top: 10px;
+        }
+
         .feature-header {
             display: flex;
             align-items: center;
@@ -180,18 +184,52 @@
             </div>
         </section>
 
+        <section class="feature">
+            <div class="feature-header">
+                <span class="feature-icon">📦</span>
+                <h2>Validación de órdenes</h2>
+                <span class="status">Disponible</span>
+            </div>
+
+            <p class="feature-description">
+                Valida el formato del LPN y completa automáticamente
+                el dígito de verificación o la ubicación de origen admitida.
+            </p>
+
+            <div class="feature-location">
+                Pantallas: Start Work RF Handling y Confirmation RF Handling
+            </div>
+        </section>
+
+        <section class="feature">
+            <div class="feature-header">
+                <span class="feature-icon">🚚</span>
+                <h2>Transferencia inmediata a dock</h2>
+                <span class="status">Disponible</span>
+            </div>
+
+            <p class="feature-description">
+                Muestra la respuesta de SCALE y actualiza la pantalla
+                cuando la transferencia se completa correctamente.
+            </p>
+
+            <div class="feature-location">
+                Pantalla: Immediate Dock Transfer
+            </div>
+        </section>
+
         <section class="information">
             <strong>ⓘ Información</strong>
             <p>
-                Las herramientas se integran directamente
-                en las pantallas correspondientes de SCALE RF.
+                Las herramientas se integran en las pantallas correspondientes
+                de SCALE RF y funcionan dentro del sistema.
             </p>
         </section>
     </main>
 
     <footer>
         <span>Utils SCALE</span>
-        <span>v1.0.0</span>
+        <span>v1.1.0</span>
     </footer>
 
 </body>

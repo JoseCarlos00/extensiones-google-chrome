@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "Utils SCALE",
-	"version": "1.0.0",
-	"description": "Agrega herramientas y funcionalidades adicionales a las pantallas de Manhattan SCALE RF.",
+	"version": "1.2.0",
+	"description": "Herramientas complementarias para agilizar tareas operativas en la interfaz RF de Manhattan SCALE.",
 	"icons": {
 		"16": "images/tools16.png",
 		"32": "images/tools32.png",
