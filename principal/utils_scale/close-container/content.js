@@ -40,8 +40,9 @@ function resetFields() {
 	}, 10);
 	setReturnVal(false);
 }
-
 /** END */
+
+document.querySelector('#wrapper').style.position = 'relative';
 
 const buttonReprint = document.createElement('input');
 buttonReprint.id = 'buttonReprint';

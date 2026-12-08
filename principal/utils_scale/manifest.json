@@ -13,11 +13,22 @@
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/RF/CloseContainer.aspx*"],
 			"js": ["close-container/loader.js"]
+		},
+		{
+			"matches": [
+				"https://wms.fantasiasmiguel.com.mx/RF/StartWorkRFHandling.aspx?*",
+				"https://wms.fantasiasmiguel.com.mx/RF/ConfirmationRFHandling.aspx?*"
+			],
+			"js": ["work-order/loader.js"]
+		},
+		{
+			"matches": ["https://wms.fantasiasmiguel.com.mx/RF/ImmediateDockTransfer.aspx*"],
+			"js": ["dock-transfer/loader.js"]
 		}
 	],
 	"web_accessible_resources": [
 		{
-			"resources": ["close-container/content.js"],
+			"resources": ["close-container/content.js", "work-order/content.js", "dock-transfer/content.js"],
 			"matches": ["https://wms.fantasiasmiguel.com.mx/*"]
 		}
 	],

@@ -1,5 +1,5 @@
 (function () {
-	console.log('[loader.js]');
+	console.log('[close-container/loader.js]');
 
 	const script = document.createElement('script');
 	// script.type = 'module'; // ¡Esta es la línea clave!
