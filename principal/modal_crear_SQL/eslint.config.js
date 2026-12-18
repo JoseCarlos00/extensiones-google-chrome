@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import globals from 'globals';
 
 export default [
 	{
@@ -7,21 +8,22 @@ export default [
 		languageOptions: {
 			ecmaVersion: 'latest',
 			sourceType: 'module',
-		},
-
-		plugins: {
-			js,
+			globals: {
+				...globals.browser,
+			},
 		},
 
 		rules: {
 			...js.configs.recommended.rules,
 
+			// Estilo
+			quotes: ['error', 'single'],
+			indent: ['error', 2],
+			semi: ['error', 'always'],
+
 			// Variables
 			'no-unused-vars': 'warn',
-
-			// Errores potenciales
 			'no-undef': 'error',
-			'no-unreachable': 'error',
 
 			// Buenas prácticas
 			eqeqeq: 'error',
