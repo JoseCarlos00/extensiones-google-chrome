@@ -58,7 +58,7 @@ const entryPoints = [
 	{
 		in: 'src/work_insight/main.js',
 		out: 'dist/work_insight/main.js',
-	}
+	},
 ];
 
 // ─── Copy ────────────────────────────────────────────────────────────────────

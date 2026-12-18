@@ -1,7 +1,7 @@
 import { getButtonCopy } from '../utils/getButtonCopy';
 import { ModalCreateHTML } from '../ModaCreateHTML';
 
-const buttonCopy = getButtonCopy().buttonCopyHTML
+const buttonCopy = getButtonCopy().buttonCopyHTML;
 
 export async function getHtmlContent({ sectionContainerClass, modalId }) {
 	const contentModal = /*html*/ `<pre class="position-relative">${buttonCopy}<code class="language-sql hljs" data-highlighted="yes" style="padding-top: 2px;"><span class="hljs-keyword">UPDATE</span> UOM

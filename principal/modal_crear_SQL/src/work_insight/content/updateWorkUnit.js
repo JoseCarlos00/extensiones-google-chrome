@@ -1,4 +1,4 @@
-import { getButtonCopy } from "../../utils/getButtonCopy";
+import { getButtonCopy } from '../../utils/getButtonCopy';
 
 const btnCopyWorkUnit = getButtonCopy({ className: 'btn-copy-code-work-unit' }).buttonCopyHTML;
 
