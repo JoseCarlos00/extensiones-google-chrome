@@ -1,4 +1,4 @@
-class TabsComponent {
+export class TabsComponent {
 	constructor({ tabs = [] }) {
 		this.tabs = tabs;
 	}

@@ -1,10 +1,12 @@
-class UpdateWorkUnit {
+import { ToastAlert } from "../../utils/ToastAlert";
+
+export class UpdateWorkUnit {
 	constructor() {
 		this.tbody = document.querySelector("#ListPaneDataGrid > tbody");
 
 		this.selectors = {
 			workType: "td[aria-describedby='ListPaneDataGrid_INSTRUCTION_TYPE']",
-			intenralInstructionNum: "td[aria-describedby='ListPaneDataGrid_INTERNAL_INSTRUCTION_NUM']",
+			internalInstructionNum: "td[aria-describedby='ListPaneDataGrid_INTERNAL_INSTRUCTION_NUM']",
 			tbody: "#ListPaneDataGrid > tbody",
 			btnCopy: ".update-work-unit .btn-copy-code-work-unit",
 			internalsNumbers: ".update-work-unit #numbers-internals-containers",
@@ -63,7 +65,7 @@ class UpdateWorkUnit {
 			}
 		} catch (error) {
 			console.error("Error en handleCopyToClipBoar: ", error.message);
-			ToastAlert.showAlertMinBotton("Ha ocurrido al copiar al portapapeles");
+			ToastAlert.showAlertMinButton("Ha ocurrido al copiar al portapapeles");
 		}
 	}
 
@@ -83,7 +85,7 @@ class UpdateWorkUnit {
 		this.internalData.internalsNumbers.length = 0;
 	}
 
-	resetElementVaules() {
+	resetElementValues() {
 		this.internalContainerNumbersElement.textContent = "";
 		this.workUnitElement.textContent = "''";
 	}
@@ -101,7 +103,7 @@ class UpdateWorkUnit {
 		rows.forEach((row) => {
 			const workTypeValue = row.querySelector(this.selectors.workType)?.textContent?.trim() ?? null;
 			const internalsNumbersValue =
-				row.querySelector(this.selectors.intenralInstructionNum)?.textContent?.trim() ?? null;
+				row.querySelector(this.selectors.internalInstructionNum)?.textContent?.trim() ?? null;
 
 			if (!internalsNumbersValue) {
 				return null;
@@ -132,7 +134,7 @@ class UpdateWorkUnit {
 
 	async processInternalTableData() {
 		if (this._selectedRows.length <= 1) {
-			this.showMessageError("Debe selecionar al menos dos filas");
+			this.showMessageError("Debe seleccionar al menos dos filas");
 			return;
 		}
 
@@ -140,7 +142,7 @@ class UpdateWorkUnit {
 	}
 
 	async cleanValues() {
-		this.resetElementVaules();
+		this.resetElementValues();
 		await this.cleanInternalData();
 	}
 
@@ -152,17 +154,17 @@ class UpdateWorkUnit {
 		this.internalContainerNumbersElement.textContent = this.internalData.internalsNumbers.join(", ");
 	}
 
-	hidenMessageError() {
+	hiddenMessageError() {
 		this.messageErrorElement.classList.add("d-none");
 	}
-	showMessageError(msg = "Debe selecionar al menos dos filas") {
+	showMessageError(msg = "Debe seleccionar al menos dos filas") {
 		this.messageErrorElement.classList.remove("d-none");
 		this.messageErrorElement.textContent = msg;
 	}
 
 	async setValueForUpdateWorkUnit() {
 		try {
-			this.hidenMessageError();
+			this.hiddenMessageError();
 			await this.cleanValues();
 			await this.processInternalTableData();
 			this.setElementValues();

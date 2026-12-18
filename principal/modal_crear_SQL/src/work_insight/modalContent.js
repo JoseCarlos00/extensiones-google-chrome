@@ -1,4 +1,7 @@
-async function getHtmlContent({ sectionContainerClass, modalId }) {
+import { TabsComponent } from "../TabsComponent";
+import { ModalCreateHTML } from "../ModaCreateHTML";
+
+export async function getHtmlContent({ sectionContainerClass, modalId }) {
 	const modal = new ModalCreateHTML({ sectionContainerClass, modalId, widthContent: "650px" });
 	const modalHTML = await modal.createModaElement();
 

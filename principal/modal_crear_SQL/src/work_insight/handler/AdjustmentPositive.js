@@ -1,4 +1,6 @@
-class AdjustmentPositive {
+import { ToastAlert } from "../../utils/ToastAlert";
+
+export class AdjustmentPositive {
 	constructor() {
 		this.tbody = document.querySelector("#ListPaneDataGrid > tbody");
 
@@ -45,7 +47,7 @@ class AdjustmentPositive {
 			}
 		} catch (error) {
 			console.error("Error en handleCopyToClipBoar: ", error.message);
-			ToastAlert.showAlertMinBotton("Ha ocurrido al copiar al portapapeles");
+			ToastAlert.showAlertMinButton("Ha ocurrido al copiar al portapapeles");
 		}
 	}
 
