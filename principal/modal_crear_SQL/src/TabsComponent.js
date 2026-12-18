@@ -3,7 +3,7 @@ class TabsComponent {
 		this.tabs = tabs;
 	}
 
-	getContanerPrincipal() {
+	getContainerPrincipal() {
 		const container = document.createElement("div");
 		container.className = "MuiTabs-container-principal";
 		return container;
@@ -17,7 +17,7 @@ class TabsComponent {
 
 	getHeaderContainer() {
 		const headerContainer = document.createElement("header");
-		headerContainer.className = "MuiTabs-contaier";
+		headerContainer.className = "MuiTabs-container";
 		return headerContainer;
 	}
 
@@ -139,7 +139,7 @@ class TabsComponent {
 
 	getTabs() {
 		try {
-			const containerPrincipal = this.getContanerPrincipal();
+			const containerPrincipal = this.getContainerPrincipal();
 			const sectionTabs = this.getSectionTabs();
 			const sectionContent = this.getSectionContent();
 

@@ -1,5 +1,3 @@
-import { ToastAlert } from "./utils/ToastAlert";
-
 export class ModalManager {
   constructor({
     modalHandler,

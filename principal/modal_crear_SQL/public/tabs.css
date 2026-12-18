@@ -3,7 +3,7 @@
 		border-bottom: 1px solid;
 		border-color: rgba(0, 0, 0, 0.12);
 
-		.MuiTabs-contaier {
+		.MuiTabs-container {
 			overflow: hidden;
 			min-height: 48px;
 			display: flex;
