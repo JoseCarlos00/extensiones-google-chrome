@@ -1,11 +1,11 @@
-import { copyToClipboard } from "../utils/copyToClipBoard";
+import { copyToClipboard } from '../utils/copyToClipBoard';
 
 export class ModalHandler {
 	constructor() {
 		this.modal = null;
 		this.tbody = document.querySelector('#ListPaneDataGrid > tbody');
 		this.internalDataSelector = {
-			internalNumber: "td[aria-describedby='ListPaneDataGrid_INTERNAL_SHIPMENT_LINE_NUM']",
+			internalNumber: 'td[aria-describedby="ListPaneDataGrid_INTERNAL_SHIPMENT_LINE_NUM"]',
 		};
 		this.prefix = '#myModal .modal-content ';
 		this.internalShipmentNum = null;

@@ -1,5 +1,5 @@
-import { copyToClipboard } from "../utils/copyToClipBoard";
-import { ToastAlert } from "../utils/ToastAlert";
+import { copyToClipboard } from '../utils/copyToClipBoard';
+import { ToastAlert } from '../utils/ToastAlert';
 
 export class ModalHandler {
 	constructor({ modalId, sectionContainerClass }) {
@@ -10,10 +10,10 @@ export class ModalHandler {
 		this.tbodyTable = document.querySelector('#ListPaneDataGrid > tbody');
 
 		this.internalDataSelector = {
-			item: "td[aria-describedby='ListPaneDataGrid_ITEM']",
-			location: "td[aria-describedby='ListPaneDataGrid_LOCATION']",
-			internalNumber: "td[aria-describedby='ListPaneDataGrid_INTERNAL_LOCATION_INV']",
-			warehouse: "td[aria-describedby='ListPaneDataGrid_WAREHOUSE']",
+			item: 'td[aria-describedby="ListPaneDataGrid_ITEM"]',
+			location: 'td[aria-describedby="ListPaneDataGrid_LOCATION"]',
+			internalNumber: 'td[aria-describedby="ListPaneDataGrid_INTERNAL_LOCATION_INV"]',
+			warehouse: 'td[aria-describedby="ListPaneDataGrid_WAREHOUSE"]',
 		};
 
 		this.queryElements = {
@@ -133,7 +133,6 @@ export class ModalHandler {
 			const item = firstRow.querySelector(itemSelector)?.textContent || '';
 			const location = firstRow.querySelector(locationSelector)?.textContent || '';
 			const warehouse = firstRow.querySelector(warehouseSelector)?.textContent ?? 'Mariano';
-
 
 			ITEM.value = item;
 			LOCATION.value = location;

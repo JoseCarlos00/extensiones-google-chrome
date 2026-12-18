@@ -1,5 +1,5 @@
-export function getButtonCopy({ className = 'btn-copy-code'}) {
-  const buttonCopy = document.createElement('button');
+export function getButtonCopy({ className = 'btn-copy-code' }) {
+	const buttonCopy = document.createElement('button');
 
 	buttonCopy.setAttribute('tabindex', '0');
 	buttonCopy.className = className;
@@ -20,8 +20,8 @@ export function getButtonCopy({ className = 'btn-copy-code'}) {
 </div>
 `;
 
-  return {
-    buttonCopyHTML: buttonCopy.outerHTML,
-    buttonCopy
-  }
+	return {
+		buttonCopyHTML: buttonCopy.outerHTML,
+		buttonCopy,
+	};
 }

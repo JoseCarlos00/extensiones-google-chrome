@@ -14,7 +14,7 @@ export class ModalHandler {
 		this.modal = null;
 		this.tbody = document.querySelector('#ListPaneDataGrid > tbody');
 		this.internalDataSelector = {
-			internalNumber: "td[aria-describedby='ListPaneDataGrid_INTERNAL_RECEIPT_NUM']",
+			internalNumber: 'td[aria-describedby="ListPaneDataGrid_INTERNAL_RECEIPT_NUM"]',
 		};
 		this.prefix = '#myModal .modal-content ';
 		this.internalReceiptNum = null;
