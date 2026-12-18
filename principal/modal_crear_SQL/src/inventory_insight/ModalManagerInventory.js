@@ -1,3 +1,5 @@
+import { ModalManager } from '../ModalManager';
+
 class ModalManagerInventory extends ModalManager {
 	constructor(configuration) {
 		super(configuration);
@@ -83,7 +85,9 @@ class ModalManagerInventory extends ModalManager {
 
 					this.containerPrincipal.classList.add(input.dataset.type);
 					setTimeout(() => {
-						this.modalElement.querySelector(`.main-code-container .code-container #input_${input.dataset.type}`)?.focus();
+						this.modalElement
+							.querySelector(`.main-code-container .code-container #input_${input.dataset.type}`)
+							?.focus();
 					}, 100);
 				} else {
 					this.updateModalContent(e);
@@ -94,7 +98,6 @@ class ModalManagerInventory extends ModalManager {
 			});
 		});
 	}
-
 
 	setEventListenerOptionType() {
 		this._setEventListeners(

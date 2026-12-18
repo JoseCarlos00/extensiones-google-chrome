@@ -1,4 +1,6 @@
-import { copyToClipboard } from '../utils/copyToClipBoard'; 
+import { AdjustmentPositive } from './handlers/AdjustmentPositive';
+import { UpdateContainerId } from './handlers/UpdateContainer';
+import { UpdateStatus } from './handlers/UpdateStatus';
 
 /**
  * Manejador de Modal
@@ -8,7 +10,7 @@ import { copyToClipboard } from '../utils/copyToClipBoard';
  * 2  handleOpenModal
  * 3  handleCopyToClipBoar
  */
-class ModalHandler {
+export class ModalHandler {
 	constructor() {
 		this.modal = null;
 		this.updateContainerId = new UpdateContainerId();
@@ -85,6 +87,6 @@ class ModalHandler {
 
 	async openModal() {
 		this.modal.style.display = 'block';
-		this.updateContainerId.inputInsertLogistisUnit.focus();
+		this.updateContainerId?.inputInsertLogisticUnit?.focus();
 	}
 }

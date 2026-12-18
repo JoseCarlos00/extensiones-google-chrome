@@ -1,16 +1,19 @@
-class UpdateStatus {
+import { copyToClipboard } from '../../utils/copyToClipBoard';
+import { ToastAlert } from '../../utils/ToastAlert';
+
+export class UpdateStatus {
 	constructor() {
 		this.selectors = {
 			internalContainerNum: "td[aria-describedby='ListPaneDataGrid_INTERNAL_CONTAINER_NUM']",
 			containerId: "td[aria-describedby='ListPaneDataGrid_CONTAINER_ID']",
-			tbody: "#ListPaneDataGrid > tbody",
-			internalContainerNumbersElement: ".change-sts #numbers-internals-containers",
-			status: ".change-sts #sts-container",
+			tbody: '#ListPaneDataGrid > tbody',
+			internalContainerNumbersElement: '.change-sts #numbers-internals-containers',
+			status: '.change-sts #sts-container',
 		};
 
 		this.internalData = {
 			internalsNumbers: [],
-			status: "",
+			status: '',
 		};
 
 		this.internalContainerNumbersElement = null;
@@ -23,26 +26,26 @@ class UpdateStatus {
 			this.statusElement = document.querySelector(this.selectors.status);
 
 			if (!this.internalContainerNumbersElement) {
-				throw new Error("Internal container numbers element not found");
+				throw new Error('Internal container numbers element not found');
 			}
 			if (!this.statusElement) {
-				throw new Error("Status element not found");
+				throw new Error('Status element not found');
 			}
 
 			this.setEventCopyToClipBoard();
 		} catch (error) {
-			console.error("[UpdateStatus.initialVariables: Error:", error.message);
+			console.error('[UpdateStatus.initialVariables: Error:', error.message);
 		}
 	}
 
 	async cleanInternalData() {
 		this.internalData.internalsNumbers.length = 0;
-		this.internalData.status = "";
+		this.internalData.status = '';
 	}
 
-	resetElementVaules() {
-		this.internalContainerNumbersElement.textContent = "";
-		this.statusElement.textContent = "";
+	resetElementValues() {
+		this.internalContainerNumbersElement.textContent = '';
+		this.statusElement.textContent = '';
 	}
 
 	async setInternalData(rows) {
@@ -51,7 +54,7 @@ class UpdateStatus {
 		await this.cleanInternalData();
 
 		if (rows.length === 0) {
-			throw new Error("No se encontraron filas en el <tbody>");
+			throw new Error('No se encontraron filas en el <tbody>');
 		}
 
 		rows.forEach((row) => {
@@ -74,29 +77,29 @@ class UpdateStatus {
 	async processInternalTableData() {
 		const tbody = document.querySelector(this.selectors.tbody);
 		if (!tbody) {
-			throw new Error("No se encontró <tbody>");
+			throw new Error('No se encontró <tbody>');
 		}
 
-		const rows = Array.from(tbody.querySelectorAll("tr"));
+		const rows = Array.from(tbody.querySelectorAll('tr'));
 		await this.setInternalData(rows);
 	}
 
 	handleCopyToClipBoar() {
 		try {
-			const codeText = document.querySelector(".change-sts code.language-sql")?.textContent;
+			const codeText = document.querySelector('.change-sts code.language-sql')?.textContent;
 
 			if (codeText) {
 				copyToClipboard(codeText);
 			}
 		} catch (error) {
-			console.error("Error en handleCopyToClipBoar: ", error.message);
-			ToastAlert.showAlertMinBotton("Ha ocurrido al copiar al portapapeles");
+			console.error('Error en handleCopyToClipBoar: ', error.message);
+			ToastAlert.showAlertMinButton('Ha ocurrido al copiar al portapapeles');
 		}
 	}
 
 	setEventCopyToClipBoard() {
 		// Event to copy
-		const btnCopy = document.querySelector(".btn-copy-code-sts");
+		const btnCopy = document.querySelector('.btn-copy-code-sts');
 
 		if (!btnCopy) {
 			console.error('No element with class "btn-copy-code" found.');
@@ -104,17 +107,17 @@ class UpdateStatus {
 			return;
 		}
 
-		btnCopy.addEventListener("click", () => this.handleCopyToClipBoar());
+		btnCopy.addEventListener('click', () => this.handleCopyToClipBoar());
 	}
 
 	async setElementValues() {
 		this.internalContainerNumbersElement.textContent = this.internalData.internalsNumbers
 			.map((i) => `'${i}'`)
-			.join(", ");
+			.join(', ');
 	}
 
 	async cleanValues() {
-		this.resetElementVaules();
+		this.resetElementValues();
 		await this.cleanInternalData();
 	}
 
@@ -124,7 +127,7 @@ class UpdateStatus {
 			await this.processInternalTableData();
 			await this.setElementValues();
 		} catch (error) {
-			console.error("Error en handleChangeStatus: ", error.message);
+			console.error('Error en handleChangeStatus: ', error.message);
 		}
 	}
 }

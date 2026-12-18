@@ -1,16 +1,19 @@
-class AdjustmentPositive {
+import { copyToClipboard } from '../../utils/copyToClipBoard';
+import { ToastAlert } from '../../utils/ToastAlert';
+
+export class AdjustmentPositive {
 	constructor() {
 		this.selectors = {
 			item: "td[aria-describedby='ListPaneDataGrid_ITEM']",
 			qty: "td[aria-describedby='ListPaneDataGrid_QUANTITY']",
 			location: "td[aria-describedby='ListPaneDataGrid_LOCATION']",
 			containerId: "td[aria-describedby='ListPaneDataGrid_CONTAINER_ID']",
-			tbody: "#ListPaneDataGrid > tbody",
-			btnCopy: ".adjustment-positive .btn-copy-code-adj-pos",
-			adjustmentPositiveForm: ".adjustment-positive #adjustment-positive-form",
+			tbody: '#ListPaneDataGrid > tbody',
+			btnCopy: '.adjustment-positive .btn-copy-code-adj-pos',
+			adjustmentPositiveForm: '.adjustment-positive #adjustment-positive-form',
 		};
 
-		this.internalData = "";
+		this.internalData = '';
 		this.adjustmentPositiveForm = null;
 	}
 
@@ -19,12 +22,12 @@ class AdjustmentPositive {
 			this.adjustmentPositiveForm = document.querySelector(this.selectors.adjustmentPositiveForm);
 
 			if (!this.adjustmentPositiveForm) {
-				throw new Error("<textarea> Adjustment Positive Form not found");
+				throw new Error('<textarea> Adjustment Positive Form not found');
 			}
 
 			this.setEventCopyToClipBoard();
 		} catch (error) {
-			console.error("[AdjustmentPositive.initialVariables: Error:", error.message);
+			console.error('[AdjustmentPositive.initialVariables: Error:', error.message);
 		}
 	}
 
@@ -36,8 +39,8 @@ class AdjustmentPositive {
 				copyToClipboard(codeText);
 			}
 		} catch (error) {
-			console.error("Error en handleCopyToClipBoar: ", error.message);
-			ToastAlert.showAlertMinBotton("Ha ocurrido al copiar al portapapeles");
+			console.error('Error en handleCopyToClipBoar: ', error.message);
+			ToastAlert.showAlertMinButton('Ha ocurrido al copiar al portapapeles');
 		}
 	}
 
@@ -50,29 +53,29 @@ class AdjustmentPositive {
 			return;
 		}
 
-		btnCopy.addEventListener("click", () => this.handleCopyToClipBoar());
+		btnCopy.addEventListener('click', () => this.handleCopyToClipBoar());
 	}
 
 	async cleanInternalData() {
-		this.internalData = "";
+		this.internalData = '';
 	}
 
-	resetElementVaules() {
-		this.adjustmentPositiveForm.value = "";
+	resetElementValues() {
+		this.adjustmentPositiveForm.value = '';
 	}
 
 	async setInternalData(rows) {
 		await this.cleanInternalData();
 
 		if (rows.length === 0) {
-			throw new Error("No se encontraron filas en el <tbody>");
+			throw new Error('No se encontraron filas en el <tbody>');
 		}
 
 		this.internalData = rows
 			.map((row) => {
-				const itemValue = row.querySelector(this.selectors.item)?.textContent?.trim() ?? "";
-				const qtyValue = row.querySelector(this.selectors.qty)?.textContent?.trim() ?? "";
-				const locationValue = row.querySelector(this.selectors.location)?.textContent?.trim() ?? "";
+				const itemValue = row.querySelector(this.selectors.item)?.textContent?.trim() ?? '';
+				const qtyValue = row.querySelector(this.selectors.qty)?.textContent?.trim() ?? '';
+				const locationValue = row.querySelector(this.selectors.location)?.textContent?.trim() ?? '';
 
 				const containerIdE = row.querySelector(this.selectors.containerId)?.textContent?.trim();
 
@@ -80,26 +83,26 @@ class AdjustmentPositive {
 					return null;
 				}
 
-				const location = locationValue.startsWith("-") ? "ASCENSOR" : locationValue;
+				const location = locationValue.startsWith('-') ? 'ASCENSOR' : locationValue;
 
 				return `${itemValue}  ${qtyValue}  ${location}`;
 			})
 			.filter(Boolean)
-			.join("\n");
+			.join('\n');
 	}
 
 	async processInternalTableData() {
 		const tbody = document.querySelector(this.selectors.tbody);
 		if (!tbody) {
-			throw new Error("No se encontró <tbody>");
+			throw new Error('No se encontró <tbody>');
 		}
 
-		const rows = Array.from(tbody.querySelectorAll("tr"));
+		const rows = Array.from(tbody.querySelectorAll('tr'));
 		await this.setInternalData(rows);
 	}
 
 	async cleanValues() {
-		this.resetElementVaules();
+		this.resetElementValues();
 		await this.cleanInternalData();
 	}
 
@@ -113,7 +116,7 @@ class AdjustmentPositive {
 			await this.processInternalTableData();
 			this.setElementValues();
 		} catch (error) {
-			console.error("Error en setValueForAdjustment: ", error.message);
+			console.error('Error en setValueForAdjustment: ', error.message);
 		}
 	}
 }

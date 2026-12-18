@@ -29,10 +29,10 @@ const staticFiles = [
 // ─── Entry points ────────────────────────────────────────────────────────────
 
 const entryPoints = [
-	// {
-	// 	in: 'src/inventory_insight/main.js',
-	// 	out: 'dist/inventory_insight/main.js',
-	// },
+	{
+		in: 'src/inventory_insight/main.js',
+		out: 'dist/inventory_insight/main.js',
+	},
 	{
 		in: 'src/receipt_insight/main.js',
 		out: 'dist/receipt_insight/main.js',
@@ -49,14 +49,15 @@ const entryPoints = [
 		in: 'src/shipment_line_insight/main.js',
 		out: 'dist/shipment_line_insight/main.js',
 	},
-	// {
-	// 	in: 'src/shipping_container/main.js',
-	// 	out: 'dist/shipping_container/main.js',
-	// },
+	{
+		in: 'src/shipping_container_insight/main.js',
+		out: 'dist/shipping_container_insight/main.js',
+	},
 
-	// {
-	// 	in: 'src/work_insight/main.js',
-	// 	out: 'dist/work_insight/main.js',
+	{
+		in: 'src/work_insight/main.js',
+		out: 'dist/work_insight/main.js',
+	}
 ];
 
 // ─── Copy ────────────────────────────────────────────────────────────────────

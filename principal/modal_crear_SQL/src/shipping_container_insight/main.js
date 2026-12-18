@@ -1,4 +1,4 @@
-import { ModalManager } from '../ModalManager';
+import { ModalManagerShippingContainer } from './ModalManagerShippingContainer';
 import { ButtonOpenModal } from '../ButtonOpenModal';
 import { ModalHandler } from './ModalHandler';
 import { getHtmlContent } from './modalContent';
