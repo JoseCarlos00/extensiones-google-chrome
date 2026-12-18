@@ -6,13 +6,41 @@
 
 	if (FORM1 && TRANSCONTID instanceof HTMLInputElement) {
 		const isValidTRANSCONTID = () => /^FMA\d{10}$/.test(TRANSCONTID.value.trim());
+
 		const rejectInvalidTRANSCONTID = (event) => {
-			event.preventDefault();
-			event.stopImmediatePropagation();
+			event?.preventDefault();
+			event?.stopImmediatePropagation();
 			alert('LPN no valido.');
+			
 			if (TRANSCONTID.value.trim() !== '') TRANSCONTID.select();
 			TRANSCONTID.focus();
 		};
+		const validateBeforeRejectingTRANSCONTID = () => {
+			if (
+				typeof window.ValidateEditBoxValue === 'function' &&
+				!window.ValidateEditBoxValue(0)
+			) {
+				return false;
+			}
+			if (
+				typeof window.valSpecialFields === 'function' &&
+				!window.valSpecialFields()
+			) {
+				return false;
+			}
+			return typeof window.valQty !== 'function' || window.valQty();
+		};
+		const pageSubmitForm = window.submitForm;
+
+		if (typeof pageSubmitForm === 'function') {
+			window.submitForm = function (...args) {
+				if (!isValidTRANSCONTID()) {
+					rejectInvalidTRANSCONTID();
+					return false;
+				}
+				return pageSubmitForm.apply(this, args);
+			};
+		}
 
 		FORM1.addEventListener(
 			'submit',
@@ -39,6 +67,12 @@
 					target.type !== 'reset' &&
 					!isValidTRANSCONTID()
 				) {
+					if (target.name === 'itemNum' && !validateBeforeRejectingTRANSCONTID()) {
+						event.preventDefault();
+						event.stopImmediatePropagation();
+						return;
+					}
+
 					rejectInvalidTRANSCONTID(event);
 				}
 			},
