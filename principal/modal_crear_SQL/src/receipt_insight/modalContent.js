@@ -4,7 +4,9 @@ import { ModalCreateHTML } from '../ModaCreateHTML';
 const buttonCopy = getButtonCopy().buttonCopyHTML;
 
 export async function getHtmlContent({ sectionContainerClass, modalId }) {
-	const contentModal = /*html*/ `<pre class="position-relative">${buttonCopy}<code class="language-sql hljs" data-highlighted="yes" style="padding-top: 2px;"><span class="hljs-keyword">UPDATE</span> UOM
+	const contentModal = /*html*/ `<pre class="position-relative">
+${buttonCopy}
+<code class="language-sql hljs" data-highlighted="yes" style="padding-top: 2px;"><span class="hljs-keyword">UPDATE</span> UOM
 <span class="hljs-keyword">SET</span> UOM.conversion_qty = RD.open_qty
 <span class="hljs-keyword">FROM</span> Item_unit_of_measure UOM
 <span class="hljs-keyword">INNER JOIN</span> RECEIPT_DETAIL RD 
