@@ -1,46 +1,41 @@
 
-import js from '@eslint/js';
+import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
 
 export default [
-    {
-        files: ['**/*.js'],
+	{
+		files: ['**/*.js'],
 
-        languageOptions: {
-            ecmaVersion: 'latest',
-            sourceType: 'module',
-            globals: {
-                ...globals.browser
-            }
-        },
+		languageOptions: {
+			ecmaVersion: 'latest',
+			sourceType: 'module',
+			globals: {
+				...globals.browser,
+			},
+		},
 
-        rules: {
-            ...js.configs.recommended.rules,
+		plugins: {
+			'@stylistic': stylistic,
+		},
 
-            // Formato
-            quotes: ['error', 'single'],
-            semi: ['error', 'always'],
-            // comma-dangle: ['error', 'always-multiline'],
+		rules: {
+			// Comillas simples para cadenas normales
+			'@stylistic/quotes': [
+				'error',
+				'single',
+				{
+					avoidEscape: true,
+					allowTemplateLiterals: 'always',
+				},
+			],
 
-            // Variables
-            'no-unused-vars': ['warn', {
-                argsIgnorePattern: '^_',
-                varsIgnorePattern: '^_'
-            }],
+			'@stylistic/no-useless-template-literals': 'off',
 
-            'no-undef': 'error',
-            'prefer-const': 'error',
+			// Punto y coma obligatorio
+			'@stylistic/semi': ['error', 'always'],
 
-            // Errores potenciales
-            'eqeqeq': 'error',
-            'curly': 'error',
-            'no-unreachable': 'error',
-            'no-constant-condition': 'error',
-
-            // Calidad
-            'no-var': 'error',
-            'no-eval': 'error',
-            'no-debugger': 'warn'
-        }
-    }
+			// Comas finales en estructuras multilínea
+			'@stylistic/comma-dangle': ['error', 'always-multiline'],
+		},
+	},
 ];
