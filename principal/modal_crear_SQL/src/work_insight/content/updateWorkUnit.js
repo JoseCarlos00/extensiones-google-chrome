@@ -1,9 +1,9 @@
 const btnCopyWorkUnit = /*html*/ `
-<button class="btn-copy-code-work-unit" tabindex="2"
+<button class="btn-copy-code-work-unit" tabindex="0"
 style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443);display: flex;align-items: center;justify-content: flex-end;height: 25px;font-size: 11.5px;opacity: 1;transition: opacity 300ms ease-in;border: none;">
 <div
   style="color: rgba(255, 255, 255, 0.443); display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 4px; margin-right: 4px;">
-  <div role="button" tabindex="0"
+  <div
     style="user-select: none; transition: background 20ms ease-in; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap; height: 25px; border-radius:  0px 4px 4px 0px; font-size: 11.5px; line-height: 1.2; padding: 4px 6px; color: rgba(255, 255, 255, 0.81); background: rgb(37, 37, 37); font-weight: 400;"
     class="copy">
     <svg role="graphics-symbol" viewBox="0 0 14 16"
@@ -14,9 +14,9 @@ style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443)
 </div>
 </button>`;
 
-const contentModalWorkUnit = /*html*/ `
+export const contentModalWorkUnit = /*html*/ `
 <pre class="position-relative update-work-unit">
-${btnCopyWorkUnit}<span id="message-error" class="d-none" style=" display: inline-block; text-align: center; width: 100%; color: red; "> Debe selecionar al menos dos filas</span><code id="code-text" class="language-sql hljs" data-highlighted="yes"><span class="hljs-keyword">UPDATE</span> work_instruction
+${btnCopyWorkUnit}<span id="message-error" class="d-none" style=" display: inline-block; text-align: center; width: 100%; color: red; "> Debe seleccionar al menos dos filas</span><code id="code-text" class="language-sql hljs" data-highlighted="yes"><span class="hljs-keyword">UPDATE</span> work_instruction
 <span class="hljs-keyword">SET</span> work_unit <span class="hljs-operator">=</span> <span id="work-unit"  class="hljs-string" contenteditable="true" style="border-bottom: 1px solid; min-width: 40px; display: inline-block;">''</span> 
 <span class="hljs-keyword">WHERE</span> from_whs <span class="hljs-operator">=</span> <span  class="hljs-string">'Mariano'</span>
 <span class="hljs-keyword">AND</span> internal_instruction_num <span class="hljs-keyword">IN</span> (<span class="hljs-string" id="numbers-internals-containers"></span>);</code>

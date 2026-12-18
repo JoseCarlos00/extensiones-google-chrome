@@ -1,9 +1,9 @@
 const btnCopyAjsPositive = /*htm*/ `
-<button class="btn-copy-code-adj-pos" tabindex="2"
+<button class="btn-copy-code-adj-pos" tabindex="0"
 style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443);display: flex;align-items: center;justify-content: flex-end;height: 25px;font-size: 11.5px;opacity: 1;transition: opacity 300ms ease-in;border: none;">
 <div
   style="color: rgba(255, 255, 255, 0.443); display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 4px; margin-right: 4px;">
-  <div role="button" tabindex="0"
+  <div
     style="user-select: none; transition: background 20ms ease-in; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap; height: 25px; border-radius:  0px 4px 4px 0px; font-size: 11.5px; line-height: 1.2; padding: 4px 6px; color: rgba(255, 255, 255, 0.81); background: rgb(37, 37, 37); font-weight: 400;"
     class="copy">
     <svg role="graphics-symbol" viewBox="0 0 14 16"
@@ -14,7 +14,7 @@ style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443)
 </div>
 </button>`;
 
-const contentModalAjtPositive = `
+export const contentModalAjtPositive = `
 <pre class="position-relative adjustment-positive">
 ${btnCopyAjsPositive}
 <textarea id="adjustment-positive-form" style="width: 470px; height: 150px; border-color: #c4c3c9; border-radius: 8px; padding: 8px;"></textarea>

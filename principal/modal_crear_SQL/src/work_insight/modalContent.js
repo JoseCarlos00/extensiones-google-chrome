@@ -1,5 +1,7 @@
 import { TabsComponent } from "../TabsComponent";
 import { ModalCreateHTML } from "../ModaCreateHTML";
+import { contentModalAjtPositive } from "./content/adjustmentPositive";
+import { contentModalWorkUnit } from './content/updateWorkUnit';
 
 export async function getHtmlContent({ sectionContainerClass, modalId }) {
 	const modal = new ModalCreateHTML({ sectionContainerClass, modalId, widthContent: "650px" });
