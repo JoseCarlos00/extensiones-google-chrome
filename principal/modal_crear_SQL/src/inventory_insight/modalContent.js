@@ -53,7 +53,7 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
     `;
 
   const codeContainer = /*html*/ `
-    <div class="code-container postition-relative language-sql hljs">
+    <div class="code-container position-relative language-sql hljs">
       <div>
         <span class="hljs-keyword">UPDATE</span> location_inventory
       </div>

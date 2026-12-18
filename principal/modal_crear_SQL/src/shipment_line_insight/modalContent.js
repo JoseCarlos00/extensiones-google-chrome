@@ -1,4 +1,4 @@
-async function getHtmlContent({ sectionContainerClass, modalId }) {
+export async function getHtmlContent({ sectionContainerClass, modalId }) {
   const btnCopy = `
   <button class="btn-copy-code" tabindex="2"
   style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443);display: flex;align-items: center;justify-content: flex-end;height: 25px;font-size: 11.5px;opacity: 1;transition: opacity 300ms ease-in;border: none;">
@@ -16,7 +16,7 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
   </button>`;
 
   const contentModal = `
-<pre class="postition-relative">${btnCopy}<code class="language-sql hljs" data-highlighted="yes"><span class="hljs-keyword">UPDATE</span> shipment_detail
+<pre class="position-relative">${btnCopy}<code class="language-sql hljs" data-highlighted="yes"><span class="hljs-keyword">UPDATE</span> shipment_detail
   <span class="hljs-keyword">SET</span> 
     status1 <span class="hljs-operator">=</span> <span class="hljs-number input" id="status1" contenteditable="true"></span>
 <span class="hljs-keyword">WHERE</span> internal_shipment_line_num 

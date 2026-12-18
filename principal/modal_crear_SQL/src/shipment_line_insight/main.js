@@ -1,3 +1,8 @@
+import { ModalManager } from "../ModalManager";
+import { ButtonOpenModal } from "../ButtonOpenModal";
+import { ModalHandler } from "./ModalHandler";
+import { getHtmlContent } from "./modalContent";
+
 window.addEventListener(
   'load',
   async () => {
@@ -20,7 +25,7 @@ window.addEventListener(
       const modalHandler = new ModalHandler({ ...selectoresModal });
       const contentModalHtml = await getHtmlContent({ ...selectoresModal });
 
-      const modalManager = new ModalManagerShipmentLineInsight({
+      const modalManager = new ModalManager({
         modalHandler,
         contentModalHtml,
         buttonOpenModal,

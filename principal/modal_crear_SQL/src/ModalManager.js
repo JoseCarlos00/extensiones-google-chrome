@@ -14,8 +14,8 @@ export class ModalManager {
     this.buttonOpenModalId = buttonOpenModalId;
     this.btnOpen = null;
     this.btnClose = null;
-    this.modalHandler = modalHandler ?? null;
-    this.contentModalHtml = contentModalHtml ?? null;
+    this.modalHandler = modalHandler;
+    this.contentModalHtml = contentModalHtml;
   }
 
   async initialize() {
@@ -118,6 +118,19 @@ export class ModalManager {
         this.closeModal();
       }
     });
+
+    // Event to copy
+    const btnCopy = document.querySelector('.btn-copy-code');
+    if (btnCopy) {
+      btnCopy.addEventListener('click', () => {
+        try {
+          this.modalHandler.handleCopyToClipBoar();
+        } catch (error) {
+          console.error('Ha ocurrido un error al ejecutar la acción de copiado');
+          
+        }
+      });
+    }
   }
 
   closeModal() {
