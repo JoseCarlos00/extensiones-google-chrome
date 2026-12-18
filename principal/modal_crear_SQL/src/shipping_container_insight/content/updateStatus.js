@@ -14,7 +14,7 @@ style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443)
 </div>
 </button>`;
 
-const contenModalSts = `
+const contentModalSts = `
 <pre class="postition-relative change-sts">
 ${btnCopySts}<code class="language-sql hljs" data-highlighted="yes"><span class="hljs-keyword">UPDATE</span> shipping_container
 <span class="hljs-keyword">SET</span> status <span class="hljs-operator">=</span> <span id="sts-container" class="hljs-string" contenteditable="true" style="border-bottom: 1px solid; min-width: 40px; display: inline-block;"></span> 

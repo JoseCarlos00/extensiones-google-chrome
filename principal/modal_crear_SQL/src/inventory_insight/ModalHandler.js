@@ -160,8 +160,8 @@ class ModalHandler {
 		);
 
 		if (!typeStatementWhere) {
-			console.error('No se encontro el tipo de condicion [WHERE]');
-			ToastAlert.showAlertFullTop('No se encontro el tipo de condicion [WHERE]');
+			console.error('No se encontró el tipo de condicion [WHERE]');
+			ToastAlert.showAlertFullTop('No se encontró el tipo de condicion [WHERE]');
 			return;
 		}
 

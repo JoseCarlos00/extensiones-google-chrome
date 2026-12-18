@@ -51,7 +51,7 @@ class ModalManager {
       const body = document.querySelector('body');
       const { contentModalHtml } = this;
 
-      if (!body) return reject('No se encontro elemento <body> a insertar el Modal');
+      if (!body) return reject('No se encontró elemento <body> a insertar el Modal');
 
       if (!(contentModalHtml instanceof Element)) {
         return reject('[insertModal] contentModalHtml no es un un elemento html');
@@ -128,7 +128,7 @@ class ModalManager {
 async function copyToClipboard(textoACopiar) {
   try {
     if (!textoACopiar) {
-      throw new Error('No se encontro contenido para Copiar al portapapeles');
+      throw new Error('No se encontró contenido para Copiar al portapapeles');
     }
 
     await navigator.clipboard.writeText(textoACopiar);

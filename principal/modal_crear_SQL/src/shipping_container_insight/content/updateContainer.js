@@ -14,7 +14,7 @@ style="position: absolute;top: 3px; z-index: 1;color: rgba(255, 255, 255, 0.443)
 </div>
 </button>`;
 
-const contenModal = `
+const contentModal = `
 <label class="insert-logistict-unit">Contenedor: <input tabindex="1" id="insertLogistictUnit" autocomplete="off" type="text" placeholder="Ingrese un Contededor"></label>
 
 <pre class="postition-relative change-container-id">

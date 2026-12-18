@@ -68,7 +68,7 @@ class ToastAlert {
 
   hide() {
     if (!this.container) {
-      throw new Error('No se encontro el contenedor de alerta #toast-container');
+      throw new Error('No se encontró el contenedor de alerta #toast-container');
     }
 
     const toastElements = Array.from(this.container.querySelectorAll('.toast'));

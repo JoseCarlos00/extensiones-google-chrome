@@ -62,8 +62,8 @@ class ModalHandler {
 				const containersFound = containers_ids.map((td) => td.textContent.trim()).filter(Boolean);
 
 				if (containersFound.length > 1 || !containersFound.length) {
-					ToastAlert.showAlertFullTop("No se encontro un formato valido en la tabla", "info");
-					reject({ message: "No Se encontro un formato valido en la tabla" });
+					ToastAlert.showAlertFullTop("No se encontró un formato valido en la tabla", "info");
+					reject({ message: "No Se encontró un formato valido en la tabla" });
 				}
 
 				resolve();

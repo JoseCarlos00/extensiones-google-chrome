@@ -1,17 +1,17 @@
 class ModalCreateHTML {
 	constructor({ modalId, sectionContainerClass, widthContent }) {
-		this.contenModal = null;
+		this.contentModal = null;
 		this._modalId = modalId;
 		this._sectionContainerClass = sectionContainerClass;
 		this._widthContent = widthContent;
 	}
 
 	async _createButtonClose() {
-		const buttonClose = document.createElement("button");
-		buttonClose.className = "close";
-		buttonClose.type = "button";
-		buttonClose.setAttribute("aria-label", "Close");
-		buttonClose.setAttribute("data-balloon-pos", "left");
+		const buttonClose = document.createElement('button');
+		buttonClose.className = 'close';
+		buttonClose.type = 'button';
+		buttonClose.setAttribute('aria-label', 'Close');
+		buttonClose.setAttribute('data-balloon-pos', 'left');
 
 		buttonClose.innerHTML = `
       <svg aria-hidden="true" focusable="false" data-prefix="fad" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="fa-circle-xmark">
@@ -30,23 +30,23 @@ class ModalCreateHTML {
 	}
 
 	async _createDivModal() {
-		const divModal = document.createElement("div");
-		divModal.className = "modal";
+		const divModal = document.createElement('div');
+		divModal.className = 'modal';
 		divModal.id = this._modalId;
 
 		return divModal;
 	}
 
 	async _createSection() {
-		const section = document.createElement("section");
+		const section = document.createElement('section');
 		section.className = this._sectionContainerClass;
 
 		return section;
 	}
 
 	async _createContentModal() {
-		const contentModal = document.createElement("div");
-		contentModal.className = "modal-content";
+		const contentModal = document.createElement('div');
+		contentModal.className = 'modal-content';
 
 		if (this._widthContent) {
 			contentModal.style.width = this._widthContent;
@@ -56,29 +56,29 @@ class ModalCreateHTML {
 	}
 
 	/**
-	 * Inserta contenido en <contenModal>
+	 * Inserta contenido en <contentModal>
 	 * @param  content Recibe un Elemento html o Un String
 	 */
-	async insertContenModal(content) {
-		const { contenModal } = this;
+	async insertContentModal(content) {
+		const { contentModal } = this;
 
 		if (!content) {
-			throw new Error("No se encontró un contenido válido para insertar");
+			throw new Error('No se encontró un contenido válido para insertar');
 		}
 
-		if (!contenModal) {
-			throw new Error("No se encontro el elemento <contenModal>");
+		if (!contentModal) {
+			throw new Error('No se encontró el elemento <contentModal>');
 		}
 
 		// Verificar si content es un elemento HTML
 		if (content instanceof Element) {
-			contenModal.appendChild(content);
+			contentModal.appendChild(content);
 		}
 		// Verificar si content es un string
-		else if (typeof content === "string") {
-			contenModal.innerHTML += content;
+		else if (typeof content === 'string') {
+			contentModal.innerHTML += content;
 		} else {
-			throw new Error("El tipo de contenido no es soportado");
+			throw new Error('El tipo de contenido no es soportado');
 		}
 	}
 
@@ -97,11 +97,11 @@ class ModalCreateHTML {
 			modal.appendChild(contentModal);
 			section.appendChild(modal);
 
-			this.contenModal = contentModal;
+			this.contentModal = contentModal;
 
 			return section;
 		} catch (error) {
-			console.error("Ha ocurrido un error al crear el Modal HTML", error);
+			console.error('Ha ocurrido un error al crear el Modal HTML', error);
 		}
 	}
 }

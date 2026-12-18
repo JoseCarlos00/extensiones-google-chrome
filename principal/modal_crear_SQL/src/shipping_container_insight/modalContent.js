@@ -3,9 +3,9 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
 	const modalHTML = await modal.createModaElement();
 
 	const tabs = [
-		{ tab: "Cambio de Contenedor", content: contenModal },
-		{ tab: "Cambio de Status", content: contenModalSts },
-		{ tab: "Ajuste Positivo", content: contenModalAjtPositive },
+		{ tab: "Cambio de Contenedor", content: contentModal },
+		{ tab: "Cambio de Status", content: contentModalSts },
+		{ tab: "Ajuste Positivo", content: contentModalAjtPositive },
 	];
 
 	const tabsContainer = TabsComponent.getTabs({ tabs });

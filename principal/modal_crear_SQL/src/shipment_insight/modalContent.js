@@ -15,7 +15,7 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
   </div>
   </button>`;
 
-  const contenModal = `
+  const contentModal = `
 <pre class="postition-relative">${btnCopy}<code class="language-sql hljs" data-highlighted="yes"><span class="hljs-keyword">UPDATE</span> shipment_header
   <span class="hljs-keyword">SET</span> 
     trailing_sts <span class="hljs-operator">=</span> <span class="hljs-number input" id="trailing_sts" contenteditable="true" style="margin-bottom: 6px;"></span>
@@ -29,7 +29,7 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
   const modal = new ModalCreateHTML({ sectionContainerClass, modalId });
   const modalHTML = await modal.createModaElement();
 
-  await modal.insertContenModal(contenModal);
+  await modal.insertContenModal(contentModal);
 
   return modalHTML;
 }
