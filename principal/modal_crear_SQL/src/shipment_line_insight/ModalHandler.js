@@ -1,4 +1,4 @@
-// import { copyToClipboard } from "../utils/copyToClipBoard";
+import { copyToClipboard } from "../utils/copyToClipBoard";
 
 export class ModalHandler {
 	constructor() {

@@ -1,3 +1,5 @@
+import { copyToClipboard } from "../utils/copyToClipBoard";
+
 class ModalHandler {
 	constructor({ modalId, sectionContainerClass }) {
 		this.modalId = modalId;

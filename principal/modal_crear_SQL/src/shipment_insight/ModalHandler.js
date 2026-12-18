@@ -1,11 +1,13 @@
+import { copyToClipboard } from '../utils/copyToClipBoard';
+
 class ModalHandler {
 	constructor() {
 		this.modal = null;
-		this.tbody = document.querySelector("#ListPaneDataGrid > tbody");
+		this.tbody = document.querySelector('#ListPaneDataGrid > tbody');
 		this.internalDataSelector = {
 			internalNumber: "td[aria-describedby='ListPaneDataGrid_INTERNAL_SHIPMENT_NUM']",
 		};
-		this.prefix = "#myModal .modal-content";
+		this.prefix = '#myModal .modal-content';
 		this.internalShipmentNum = null;
 		this.trailingSts = null;
 		this._selectedRows = [];
@@ -20,7 +22,7 @@ class ModalHandler {
 	}
 
 	#resetInternalNumber() {
-		this.internalShipmentNum.textContent = "";
+		this.internalShipmentNum.textContent = '';
 	}
 
 	async #getRowsSelected() {
@@ -36,7 +38,7 @@ class ModalHandler {
 
 			if (checkbox) {
 				const { chk } = checkbox.dataset;
-				return chk === "on";
+				return chk === 'on';
 			}
 		});
 
@@ -45,7 +47,7 @@ class ModalHandler {
 
 	async #getInternalData() {
 		if (!this._selectedRows.length === 0) {
-			console.warn("No se enontraron filas");
+			console.warn('No se enontraron filas');
 			return [];
 		}
 
@@ -67,18 +69,18 @@ class ModalHandler {
 		const internalNumbers = await this.#getInternalData();
 
 		if (internalNumbers.length > 0) {
-			this.internalShipmentNum.textContent = internalNumbers.join(",\n");
+			this.internalShipmentNum.textContent = internalNumbers.join(',\n');
 		}
 	}
 
 	async #openModal() {
-		this.modal.style.display = "block";
+		this.modal.style.display = 'block';
 	}
 
 	async setModalElement(modal) {
 		try {
 			if (!modal) {
-				throw new Error("No se encontró el modal para abrir");
+				throw new Error('No se encontró el modal para abrir');
 			}
 
 			this.modal = modal;
@@ -102,12 +104,12 @@ class ModalHandler {
 
 	handleCopyToClipBoar() {
 		try {
-			const codeText = document.querySelector("code.language-sql");
-			const texto = codeText ? codeText.textContent : "";
+			const codeText = document.querySelector('code.language-sql');
+			const texto = codeText ? codeText.textContent : '';
 
 			if (!texto) {
-				console.warn("El texto generado está vacío");
-				ToastAlert.showAlertFullTop("No se pudo generar texto para copiar", "warning");
+				console.warn('El texto generado está vacío');
+				ToastAlert.showAlertFullTop('No se pudo generar texto para copiar', 'warning');
 				return;
 			}
 

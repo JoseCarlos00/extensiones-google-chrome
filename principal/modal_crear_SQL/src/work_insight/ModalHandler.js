@@ -1,7 +1,7 @@
 class ModalHandler {
 	constructor() {
 		this.modal = null;
-		this.tbody = document.querySelector("#ListPaneDataGrid > tbody");
+		this.tbody = document.querySelector('#ListPaneDataGrid > tbody');
 
 		this._selectedRows = [];
 		this.adjustmentPositive = new AdjustmentPositive();
@@ -10,7 +10,7 @@ class ModalHandler {
 
 	async setRowsSelected() {
 		if (!this.tbody) {
-			throw new Error(" Error: tbody no encontrado");
+			throw new Error(' Error: tbody no encontrado');
 		}
 
 		const rows = Array.from(this.tbody.rows);
@@ -26,7 +26,7 @@ class ModalHandler {
 
 			if (checkbox) {
 				const { chk } = checkbox.dataset;
-				return chk === "on";
+				return chk === 'on';
 			}
 		});
 
@@ -34,7 +34,7 @@ class ModalHandler {
 	}
 
 	async #openModal() {
-		this.modal.style.display = "block";
+		this.modal.style.display = 'block';
 	}
 
 	async initialVariables() {
@@ -47,7 +47,7 @@ class ModalHandler {
 			this.modal = modal;
 
 			if (!this.modal) {
-				throw new Error("No se encontró el modal para abrir");
+				throw new Error('No se encontró el modal para abrir');
 			}
 
 			this.initialVariables();
@@ -64,7 +64,7 @@ class ModalHandler {
 			this.updateWorkUnit.setSelectedRows(this._selectedRows);
 			await this.updateWorkUnit.setValueForUpdateWorkUnit();
 		} catch (error) {
-			console.log("error:", error.message);
+			console.log('error:', error.message);
 			await this.adjustmentPositive.cleanValues();
 			await this.updateWorkUnit.cleanValues();
 		}
