@@ -6,7 +6,8 @@
 	"scripts": {
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
-		"lint:check": "eslint . --max-warnings 0"
+		"lint:check": "eslint . --max-warnings 0",
+		"build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && node build.js"
 	},
 	"keywords": [],
 	"author": "",
@@ -15,6 +16,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@stylistic/eslint-plugin": "^6.1.0",
+		"esbuild": "^0.28.2",
 		"eslint": "^10.17.0",
 		"globals": "^17.15.0"
 	}
