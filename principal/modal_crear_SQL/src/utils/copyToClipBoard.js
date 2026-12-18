@@ -1,4 +1,4 @@
-import { ToastAlert } from "./ToastAlert"
+import { ToastAlert } from './ToastAlert';
 
 export async function copyToClipboard(textToCopy) {
 	try {

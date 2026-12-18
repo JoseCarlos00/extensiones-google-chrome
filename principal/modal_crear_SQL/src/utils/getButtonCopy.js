@@ -19,4 +19,4 @@ buttonCopy.innerHTML = /*html*/ `
 </div>
 `;
 
-export { buttonCopy }
+export { buttonCopy };
