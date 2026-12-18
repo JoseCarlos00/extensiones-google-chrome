@@ -18,7 +18,6 @@ export default [
 
 			// Estilo
 			quotes: ['error', 'single'],
-			indent: ['error', 2],
 			semi: ['error', 'always'],
 
 			// Variables
