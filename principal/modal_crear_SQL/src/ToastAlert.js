@@ -3,9 +3,9 @@
  * Types: [error] [info]  [success] [warning]
  *
  * ToastAlert.showAlertFullTop('MSG', 'Type')
- * ToastAlert.showAlertMinBotton('MSG', 'Type')
+ * ToastAlert.showAlertMinButton('MSG', 'Type')
  * 
- * TODO: Inplementar todas las posiciones de alerta
+ * TODO: Implementar todas las posiciones de alerta
   .toast-top-full-width 
   .toast-bottom-full-width 
 
@@ -17,7 +17,14 @@
   .toast-top-min-width 
   .toast-bottom-min-width 
  */
-class ToastAlert {
+
+export class ToastAlert {
+  message;
+  type;
+  className;
+  time;
+  container;
+
   constructor({ message, type, time, _className }) {
     this.message = message;
     this.type = type;
@@ -36,13 +43,18 @@ class ToastAlert {
     }
   }
 
-  createToast() {
-    const toastHTML = `
+   createToast() {
+    const toastHTML = /* html */ `
         <div class="toast toast-${this.type}">
           <button class="toast-close-button">×</button>
           <div class="toast-message">${this.message}</div>
         </div>
       `;
+
+    if (!this.container) {
+      throw new Error('No se encontró el contenedor de alerta #toast-container');
+    }
+
     this.container.innerHTML += toastHTML;
 
     // Agregar los event listeners para cerrar la alerta
@@ -50,7 +62,11 @@ class ToastAlert {
     this.setTimeDeleteAlert(this.time);
   }
 
-  addEventListeners() {
+   addEventListeners() {
+    if (!this.container) {
+      throw new Error('No se encontró el contenedor de alerta #toast-container');
+    }
+
     const closeButton = this.container.querySelector('.toast-close-button');
     const toastMessage = this.container.querySelector('.toast-message');
 
@@ -59,14 +75,14 @@ class ToastAlert {
     }
 
     // Agregar el evento click al contenedor para cerrar la alerta si se hace clic fuera del toast
-    this.container.addEventListener('click', e => {
+    this.container.addEventListener('click', (e) => {
       if (e.target === this.container || e.target === toastMessage) {
         this.hide();
       }
     });
   }
 
-  hide() {
+   hide() {
     if (!this.container) {
       throw new Error('No se encontró el contenedor de alerta #toast-container');
     }
@@ -87,13 +103,13 @@ class ToastAlert {
     });
   }
 
-  setTimeDeleteAlert(time) {
+   setTimeDeleteAlert(time) {
     setTimeout(() => this.hide(), time);
   }
 
   /**
    *
-   * @param {String} message Mensage de alerta
+   * @param {String} message Message de alerta
    * @param {String} type Tipo de alerta: default [error]
    *
    */
@@ -113,7 +129,7 @@ class ToastAlert {
     }
   }
 
-  static showAlertMinBotton(message, type = 'error') {
+  static showAlertMinButton(message, type = 'error') {
     try {
       const configuration = {
         message: message,
@@ -128,11 +144,27 @@ class ToastAlert {
       console.error('Error: a surgido un problema al crear una alerta', error);
     }
   }
+
+  static showAlertMinTop(message, type = 'error') {
+    try {
+      const configuration = {
+        message: message,
+        type: type,
+        time: 5000,
+        _className: 'toast-top-min-width',
+      };
+
+      const toastAlert = new ToastAlert(configuration);
+      toastAlert.createToast();
+    } catch (error) {
+      console.error('Error: a surgido un problema al crear una alerta', error);
+    }
+  }
 }
 
 // Insertar Estilos Adicionales
 window.addEventListener('load', () => {
-  document.querySelector('head').insertAdjacentHTML(
+  document.querySelector('head')?.insertAdjacentHTML(
     'beforeend',
     `
     <style>

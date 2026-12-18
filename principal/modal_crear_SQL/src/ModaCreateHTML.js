@@ -1,4 +1,4 @@
-class ModalCreateHTML {
+export class ModalCreateHTML {
 	constructor({ modalId, sectionContainerClass, widthContent }) {
 		this.contentModal = null;
 		this._modalId = modalId;

@@ -1,4 +1,4 @@
-class ButtonOpenModal {
+export class ButtonOpenModal {
   constructor({ buttonId, iconoModal, textLabel, textLabelPosition }) {
     this.buttonId = buttonId ?? '';
     this.iconoModal = iconoModal ? iconoModal : 'fa-bug';
@@ -43,9 +43,9 @@ class ButtonOpenModal {
     return li;
   }
 
-  static async getButtonOpenModal(confiuration) {
+  static async getButtonOpenModal(configuration) {
     try {
-      const button = new ButtonOpenModal(confiuration);
+      const button = new ButtonOpenModal(configuration);
       return await button._createButton();
     } catch (error) {
       console.error('Error: Ha ocurrido un error al crear un Elemento <li> button', error);

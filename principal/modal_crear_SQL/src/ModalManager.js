@@ -1,4 +1,6 @@
-class ModalManager {
+import { ToastAlert } from "./ToastAlert";
+
+export class ModalManager {
   constructor({
     modalHandler,
     contentModalHtml,
@@ -133,9 +135,9 @@ async function copyToClipboard(textoACopiar) {
 
     await navigator.clipboard.writeText(textoACopiar);
 
-    ToastAlert.showAlertMinBotton('Copiado al portapapeles', 'success');
+    ToastAlert.showAlertMinButton('Copiado al portapapeles', 'success');
   } catch (err) {
     console.error('Error al copiar al portapapeles:', err);
-    ToastAlert.showAlertMinBotton('Ha ocurrido al copiar al portapapeles');
+    ToastAlert.showAlertMinButton('Ha ocurrido al copiar al portapapeles');
   }
 }
