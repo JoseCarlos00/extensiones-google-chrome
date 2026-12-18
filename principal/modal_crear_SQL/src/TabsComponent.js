@@ -157,7 +157,7 @@ export class TabsComponent {
 		try {
 			// Validaciones más estrictas
 			if (!Array.isArray(tabs) || tabs.length === 0) {
-				throw new Error('TabsComponent: \'tabs\' debe ser un array con al menos un elemento.');
+				throw new Error("TabsComponent: 'tabs' debe ser un array con al menos un elemento.");
 			}
 
 			const tabsComponent = new TabsComponent({ tabs });

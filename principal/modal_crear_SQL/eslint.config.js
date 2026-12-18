@@ -4,7 +4,7 @@ import globals from 'globals';
 
 export default [
 	{
-		files: ['**/*.js'],
+		files: ['src/*.js'],
 
 		languageOptions: {
 			ecmaVersion: 'latest',
