@@ -1,6 +1,6 @@
 import { copyToClipboard } from '../utils/copyToClipBoard';
 
-class ModalHandler {
+export class ModalHandler {
 	constructor() {
 		this.modal = null;
 		this.tbody = document.querySelector('#ListPaneDataGrid > tbody');
@@ -13,7 +13,7 @@ class ModalHandler {
 		this._selectedRows = [];
 	}
 
-	#setinternalShipmentNum() {
+	#setInternalShipmentNum() {
 		this.internalShipmentNum = document.querySelector(`${this.prefix} #internal_shipment_num`);
 	}
 
@@ -47,7 +47,7 @@ class ModalHandler {
 
 	async #getInternalData() {
 		if (!this._selectedRows.length === 0) {
-			console.warn('No se enontraron filas');
+			console.warn('No se encontraron filas');
 			return [];
 		}
 
@@ -84,7 +84,7 @@ class ModalHandler {
 			}
 
 			this.modal = modal;
-			this.#setinternalShipmentNum();
+			this.#setInternalShipmentNum();
 			this.#trailingSts();
 		} catch (error) {
 			console.error(`Error en setModalElement: ${error}`);

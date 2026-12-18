@@ -33,32 +33,30 @@ const entryPoints = [
 	// 	in: 'src/inventory_insight/main.js',
 	// 	out: 'dist/inventory_insight/main.js',
 	// },
-	// {
-	// 	in: 'src/inventory_insight/print/print.js',
-	// 	out: 'dist/inventory_insight/print/print.js',
-	// },
-
+	{
+		in: 'src/receipt_insight/main.js',
+		out: 'dist/receipt_insight/main.js',
+	},
+	{
+		in: 'src/receipt_line_insight/main.js',
+		out: 'dist/receipt_line_insight/main.js',
+	},
+	{
+		in: 'src/shipment_insight/main.js',
+		out: 'dist/shipment_insight/main.js',
+	},
 	{
 		in: 'src/shipment_line_insight/main.js',
-		out: 'dist/shipment_detail/main.js',
+		out: 'dist/shipment_line_insight/main.js',
 	},
 	// {
 	// 	in: 'src/shipping_container/main.js',
 	// 	out: 'dist/shipping_container/main.js',
 	// },
-	// {
-	// 	in: 'src/shipping_container/print/print.js',
-	// 	out: 'dist/shipping_container/print/print.js',
-	// },
 
 	// {
 	// 	in: 'src/work_insight/main.js',
 	// 	out: 'dist/work_insight/main.js',
-	// },
-	// {
-	// 	in: 'src/work_insight/print/print.js',
-	// 	out: 'dist/work_insight/print/print.js',
-	// },
 ];
 
 // ─── Copy ────────────────────────────────────────────────────────────────────

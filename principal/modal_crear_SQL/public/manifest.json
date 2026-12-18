@@ -13,16 +13,18 @@
 	"content_scripts": [
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/4026*"],
-			"js": [
-				"shipping_container_insight/main.js"
-			],
-			"css": ["css/style.css", "css/balloon.css", "css/highlight/default.min.css", "css/highlight/vs.css", "css/tabs.css"]
+			"js": ["shipping_container_insight/main.js"],
+			"css": [
+				"css/style.css",
+				"css/balloon.css",
+				"css/highlight/default.min.css",
+				"css/highlight/vs.css",
+				"css/tabs.css"
+			]
 		},
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/2723*"],
-			"js": [
-				"inventory_insight/main.js"
-			],
+			"js": ["inventory_insight/main.js"],
 			"css": [
 				"css/style.css",
 				"css/balloon.css",
@@ -33,37 +35,33 @@
 		},
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/2776*"],
-			"js": [
-				"shipment_line_insight/main.js"
-			],
+			"js": ["shipment_line_insight/main.js"],
 			"css": ["css/style.css", "css/balloon.css", "css/highlight/default.min.css", "css/highlight/vs.css"]
 		},
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/2735*"],
-			"js": [
-				"shipment_insight/main.js"
-			],
+			"js": ["shipment_insight/main.js"],
 			"css": ["css/style.css", "css/balloon.css", "css/highlight/default.min.css", "css/highlight/vs.css"]
 		},
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/2757*"],
-			"js": [
-				"work_insight/main.js"
-			],
-			"css": ["css/style.css", "css/balloon.css", "css/highlight/default.min.css", "css/highlight/vs.css", "css/tabs.css"]
+			"js": ["work_insight/main.js"],
+			"css": [
+				"css/style.css",
+				"css/balloon.css",
+				"css/highlight/default.min.css",
+				"css/highlight/vs.css",
+				"css/tabs.css"
+			]
 		},
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/2780*"],
-			"js": [
-				"receipt_line_insight/main.js"
-			],
+			"js": ["receipt_line_insight/main.js"],
 			"css": ["css/style.css", "css/balloon.css", "css/highlight/default.min.css", "css/highlight/vs.css"]
 		},
 		{
 			"matches": ["https://wms.fantasiasmiguel.com.mx/scale/insights/2777*"],
-			"js": [
-				"receipt_insight/main.js"
-			],
+			"js": ["receipt_insight/main.js"],
 			"css": ["css/style.css", "css/balloon.css", "css/highlight/default.min.css", "css/highlight/vs.css"]
 		}
 	],
