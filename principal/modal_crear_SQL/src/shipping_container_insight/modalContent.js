@@ -10,7 +10,7 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
 
 	const tabsContainer = TabsComponent.getTabs({ tabs });
 
-	await modal.insertContenModal(tabsContainer);
+	await modal.insertContentModal(tabsContainer);
 
 	return modalHTML;
 }
