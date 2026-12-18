@@ -2,7 +2,7 @@ import { getButtonCopy } from '../../utils/getButtonCopy';
 
 const btnCopy = getButtonCopy().buttonCopyHTML;
 
-export const contentModal = `
+export const contentModalChangeContainer = `
 <label class="insert-logistic-unit">Contenedor: <input tabindex="1" id="insertLogisticUnit" autocomplete="off" type="text" placeholder="Ingrese un Contenedor"></label>
 
 <pre class="position-relative change-container-id">
