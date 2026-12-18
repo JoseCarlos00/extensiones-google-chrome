@@ -1,8 +1,8 @@
-import { TabsComponent } from "../TabsComponent";
-import { ModalCreateHTML } from "../ModaCreateHTML";
-import { contentModalAjtPositive } from "./content/adjustmentPositive";
-import { contentModalChangeContainer } from "./content/updateContainer";
-import { contentModalSts } from "./content/updateStatus";
+import { TabsComponent } from '../TabsComponent';
+import { ModalCreateHTML } from '../ModaCreateHTML';
+import { contentModalAjtPositive } from './content/adjustmentPositive';
+import { contentModalChangeContainer } from './content/updateContainer';
+import { contentModalSts } from './content/updateStatus';
 
 export async function getHtmlContent({ sectionContainerClass, modalId }) {
 	const modal = new ModalCreateHTML({ sectionContainerClass, modalId, widthContent: '1200px' });

@@ -1,5 +1,5 @@
-import { AdjustmentPositive } from "./handler/AdjustmentPositive";
-import { UpdateWorkUnit } from "./handler/UpdateWorkUnit";
+import { AdjustmentPositive } from './handler/AdjustmentPositive';
+import { UpdateWorkUnit } from './handler/UpdateWorkUnit';
 
 class ModalHandler {
 	constructor() {

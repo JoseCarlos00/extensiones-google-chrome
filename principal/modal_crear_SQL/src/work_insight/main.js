@@ -1,4 +1,4 @@
-import { ModalManagerShipmentInsight } from "./ModalManagerWorkInsight";
+import { ModalManagerShipmentInsight } from './ModalManagerWorkInsight';
 import { ButtonOpenModal } from '../ButtonOpenModal';
 import { ModalHandler } from './ModalHandler';
 import { getHtmlContent } from './modalContent';
