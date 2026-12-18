@@ -11,6 +11,7 @@ window.addEventListener(
 				modalId: 'myModal',
 				sectionContainerClass: 'modal-container',
 			};
+			const initialTabIndex = 0;
 
 			const buttonConfiguration = {
 				buttonId: 'openModalBtn',
@@ -30,6 +31,7 @@ window.addEventListener(
 				contentModalHtml,
 				buttonOpenModal,
 				buttonOpenModalId,
+				initialTabIndex,
 				...selectoresModal,
 			});
 

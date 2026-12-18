@@ -46,6 +46,11 @@ export class ModalHandler {
 		try {
 			await this.handleAction();
 			await this.openModal();
+
+			const tab0 = document.querySelector('#tab-0');
+			tab0?.addEventListener('click', ()=> this.updateContainerId?.inputInsertLogisticUnit?.focus())
+			
+			this.updateContainerId?.inputInsertLogisticUnit?.focus();
 		} catch (error) {
 			console.error(`Error en handleOpenModal: ${error.message}`);
 		}
@@ -87,6 +92,5 @@ export class ModalHandler {
 
 	async openModal() {
 		this.modal.style.display = 'block';
-		this.updateContainerId?.inputInsertLogisticUnit?.focus();
 	}
 }

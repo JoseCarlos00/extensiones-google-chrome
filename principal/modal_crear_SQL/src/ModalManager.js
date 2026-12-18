@@ -1,10 +1,19 @@
 export class ModalManager {
-	constructor({ modalHandler, contentModalHtml, modalId, sectionContainerClass, buttonOpenModal, buttonOpenModalId }) {
+	constructor({
+		modalHandler,
+		contentModalHtml,
+		modalId,
+		sectionContainerClass,
+		buttonOpenModal,
+		buttonOpenModalId,
+		initialTabIndex = 0,
+	}) {
 		this.modalId = modalId;
 		this.sectionContainerClass = sectionContainerClass;
 		this.modalElement = null;
 		this.buttonOpenModal = buttonOpenModal;
 		this.buttonOpenModalId = buttonOpenModalId;
+		this.initialTabIndex = initialTabIndex;
 		this.btnOpen = null;
 		this.btnClose = null;
 		this.modalHandler = modalHandler;
@@ -90,8 +99,9 @@ export class ModalManager {
 	}
 
 	setEventListeners() {
-		this.btnOpen.addEventListener('click', () => {
-			this.modalHandler.handleOpenModal();
+		this.btnOpen.addEventListener('click', async () => {
+			await this.modalHandler.handleOpenModal();
+			this.activateTab(this.initialTabIndex);
 		});
 
 		this.btnClose.addEventListener('click', () => {
@@ -126,40 +136,45 @@ export class ModalManager {
 	}
 
 	initEventsTabs() {
-		const tabs = document.querySelectorAll('.MuiTabs-container-principal .MuiTabs-list button');
-		const panels = document.querySelectorAll(".MuiTabs-container-principal [role='tabpanel']");
-		const indicator = document.querySelector('.MuiTabs-container-principal .MuiTabs-indicator');
+		const tabsContainer = this.modalElement.querySelector('.MuiTabs-container-principal');
+		const tabs = tabsContainer?.querySelectorAll('.MuiTabs-list button');
 
-		if (!tabs || !panels || !indicator) return;
-
-		const tabSelected = document.querySelector('.MuiTabs-container-principal .MuiTabs-list button.Mui-selected');
+		if (!tabs?.length) return;
 
 		tabs.forEach((tab, index) => {
-			tab.addEventListener('click', function () {
-				// Remover clase activa de todos los tabs
-				tabs.forEach((t) => t.classList.remove('Mui-selected'));
-
-				// Agregar clase activa al tab clickeado
-				this.classList.add('Mui-selected');
-
-				// Mostrar el panel correspondiente y ocultar los demás
-				panels.forEach((panel) => (panel.hidden = true));
-				document.getElementById(`tabpanel-${index}`).hidden = false;
-
-				// Actualizar aria-selected
-				tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-				this.setAttribute('aria-selected', 'true');
-
-				// Mover indicador visual
-				indicator.style.left = `${this.offsetLeft}px`;
-				indicator.style.width = `${this.offsetWidth}px`;
+			tab.addEventListener('click', () => {
+				this.activateTab(index);
 			});
 		});
 
-		if (tabSelected) {
-			indicator.style.left = `${tabSelected.offsetLeft}px`;
-			indicator.style.width = `${tabSelected.offsetWidth}px`;
+		this.activateTab(this.initialTabIndex);
+	}
+
+	activateTab(index) {
+		const tabsContainer = this.modalElement?.querySelector('.MuiTabs-container-principal');
+		const tabs = tabsContainer?.querySelectorAll('.MuiTabs-list button');
+		const panels = tabsContainer?.querySelectorAll("[role='tabpanel']");
+		const indicator = tabsContainer?.querySelector('.MuiTabs-indicator');
+
+		if (!tabsContainer || !tabs?.length || tabs.length !== panels?.length || !indicator) {
+			throw new Error('No se encontraron los elementos necesarios para activar el tab');
 		}
+
+		if (!Number.isInteger(index) || index < 0 || index >= tabs.length || index >= panels.length) {
+			throw new RangeError(`El índice del tab no es válido: ${index}`);
+		}
+
+		tabs.forEach((tab, tabIndex) => {
+			const isSelected = tabIndex === index;
+			tab.classList.toggle('Mui-selected', isSelected);
+			tab.setAttribute('aria-selected', String(isSelected));
+			tab.tabIndex = isSelected ? 0 : -1;
+			panels[tabIndex].hidden = !isSelected;
+		});
+
+		const selectedTab = tabs[index];
+		indicator.style.left = `${selectedTab.offsetLeft}px`;
+		indicator.style.width = `${selectedTab.offsetWidth}px`;
 	}
 
 	closeModal() {
