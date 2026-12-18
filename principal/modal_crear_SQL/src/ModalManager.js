@@ -1,4 +1,4 @@
-import { ToastAlert } from "./ToastAlert";
+import { ToastAlert } from "./utils/ToastAlert";
 
 export class ModalManager {
   constructor({
@@ -124,20 +124,5 @@ export class ModalManager {
 
   closeModal() {
     this.modalElement.style.display = 'none';
-  }
-}
-
-async function copyToClipboard(textoACopiar) {
-  try {
-    if (!textoACopiar) {
-      throw new Error('No se encontró contenido para Copiar al portapapeles');
-    }
-
-    await navigator.clipboard.writeText(textoACopiar);
-
-    ToastAlert.showAlertMinButton('Copiado al portapapeles', 'success');
-  } catch (err) {
-    console.error('Error al copiar al portapapeles:', err);
-    ToastAlert.showAlertMinButton('Ha ocurrido al copiar al portapapeles');
   }
 }
