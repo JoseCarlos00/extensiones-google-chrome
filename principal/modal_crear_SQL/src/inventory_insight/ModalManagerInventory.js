@@ -1,6 +1,6 @@
 import { ModalManager } from '../ModalManager';
 
-class ModalManagerInventory extends ModalManager {
+export class ModalManagerInventory extends ModalManager {
 	constructor(configuration) {
 		super(configuration);
 
@@ -63,7 +63,7 @@ class ModalManagerInventory extends ModalManager {
 		});
 	}
 
-	setEventListenerOpction() {
+	setEventListenerOptions() {
 		const inputOptions = document.querySelectorAll(
 			`#${this.modalId} .main-code-container .opcs-btn-container input.opc-btn`,
 		);
@@ -116,7 +116,7 @@ class ModalManagerInventory extends ModalManager {
 				btnCopy.addEventListener('click', () => this.modalHandler.handleCopyToClipBoar());
 			}
 
-			this.setEventListenerOpction();
+			this.setEventListenerOptions();
 			this.setEventListenerOptionType();
 		} catch (error) {
 			console.error('Error:[setEventListeners] Ha ocurrido un error al crear los eventListener', error);

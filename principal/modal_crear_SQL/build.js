@@ -20,10 +20,11 @@ const staticFiles = [
 	{ from: 'public/manifest.json', to: 'dist/manifest.json' },
 	{ from: 'public/popup.html', to: 'dist/popup.html' },
 
+	{ from: 'src/inventory_insight/style.css', to: 'dist/inventory_insight' },
+
 	// Recursos
 	{ from: 'public/images', to: 'dist/images' },
 	{ from: 'public/css', to: 'dist/css' },
-
 ];
 
 // ─── Entry points ────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 import { ModalCreateHTML } from '../ModaCreateHTML';
 
-async function getHtmlContent({ sectionContainerClass, modalId }) {
+export async function getHtmlContent({ sectionContainerClass, modalId }) {
 	const btnCopy = /*html*/ `
     <button class="btn-copy-code" tabindex="2"
     style="position: absolute;right: 0; top: 0; z-index: 1;color: rgba(255, 255, 255, 0.443);display: flex;align-items: center;justify-content: flex-end;height: 25px;font-size: 11.5px;opacity: 1;transition: opacity 300ms ease-in;border: none; padding-right: 0;">
@@ -96,8 +96,8 @@ async function getHtmlContent({ sectionContainerClass, modalId }) {
         </div>
 
         <div class="container-internal-inventory-numbers single-internal">
-          <span class="ms-2 hljs-keyword aling-top multi-internal">IN&nbsp;</span><span
-            class="aling-top multi-internal">(</span>
+          <span class="ms-2 hljs-keyword align-top multi-internal">IN&nbsp;</span><span
+            class="align-top multi-internal">(</span>
           <span class="hljs-operator single-internal-operator">&nbsp;=&nbsp;</span>
           <div contenteditable class="internal-inventory-numbers hljs-string" id="internal-inventory-numbers"></div>
           <span class="multi-internal">);</span>

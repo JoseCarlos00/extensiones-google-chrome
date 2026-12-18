@@ -1,6 +1,7 @@
 import { copyToClipboard } from "../utils/copyToClipBoard";
+import { ToastAlert } from "../utils/ToastAlert";
 
-class ModalHandler {
+export class ModalHandler {
 	constructor({ modalId, sectionContainerClass }) {
 		this.modalId = modalId;
 		this.sectionContainerClass = sectionContainerClass;
@@ -162,8 +163,8 @@ class ModalHandler {
 		);
 
 		if (!typeStatementWhere) {
-			console.error('No se encontró el tipo de condicion [WHERE]');
-			ToastAlert.showAlertFullTop('No se encontró el tipo de condicion [WHERE]');
+			console.error('No se encontró el tipo de condición [WHERE]');
+			ToastAlert.showAlertFullTop('No se encontró el tipo de condición [WHERE]');
 			return;
 		}
 
@@ -188,8 +189,8 @@ class ModalHandler {
 		);
 
 		if (selectedTypesOfSetSentences.length === 0) {
-			console.error('No se selecciono ninguna opcion para el tipo de sentencia [SET]');
-			ToastAlert.showAlertFullTop('No se selecciono ninguna opcion para el tipo de sentencia [SET]');
+			console.error('No se selecciono ninguna opción para el tipo de sentencia [SET]');
+			ToastAlert.showAlertFullTop('No se selecciono ninguna opción para el tipo de sentencia [SET]');
 			return;
 		}
 

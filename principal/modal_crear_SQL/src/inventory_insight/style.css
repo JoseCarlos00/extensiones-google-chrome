@@ -41,7 +41,7 @@
 
   .radio-container {
     background-color: #eee;
-    /* From Uiverse.io by Nilsobn */
+    
     .radio-inputs {
       position: relative;
       display: flex;
@@ -162,7 +162,7 @@
       }
     }
 
-    .aling-top {
+    .align-top {
       float: left;
       padding-left: 8px;
     }
