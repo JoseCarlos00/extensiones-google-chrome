@@ -1,6 +1,6 @@
-const esbuild = require('esbuild');
-const fs = require('fs');
-const path = require('path');
+import esbuild from 'esbuild';
+import fs from 'node:fs'
+import path from 'node:path';
 
 const isWatch = process.argv.includes('--watch');
 
@@ -20,7 +20,7 @@ const staticFiles = [
 	{ from: 'public/manifest.json', to: 'dist/manifest.json' },
 	{ from: 'public/popup.html', to: 'dist/popup.html' },
 
-	{ from: 'src/inventory_insight/style.css', to: 'dist/inventory_insight' },
+	{ from: 'src/inventory_insight/style.css', to: 'dist/inventory_insight/style.css' },
 
 	// Recursos
 	{ from: 'public/images', to: 'dist/images' },

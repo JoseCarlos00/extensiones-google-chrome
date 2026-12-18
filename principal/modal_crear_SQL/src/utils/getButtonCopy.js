@@ -1,4 +1,4 @@
-export function getButtonCopy({ className = 'btn-copy-code' }) {
+export function getButtonCopy({ className } = { className: 'btn-copy-code' }) {
 	const buttonCopy = document.createElement('button');
 
 	buttonCopy.setAttribute('tabindex', '0');

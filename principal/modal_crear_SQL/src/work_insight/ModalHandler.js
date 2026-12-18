@@ -1,7 +1,7 @@
 import { AdjustmentPositive } from './handler/AdjustmentPositive';
 import { UpdateWorkUnit } from './handler/UpdateWorkUnit';
 
-class ModalHandler {
+export class ModalHandler {
 	constructor() {
 		this.modal = null;
 		this.tbody = document.querySelector('#ListPaneDataGrid > tbody');
